@@ -1,0 +1,544 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #07090a;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+:root {
+    --red: #c51b27;
+    --green: #6b9b73;
+    --gold: #c8a65c;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background: #080909;
+    border-bottom: 1px solid #ffffff18;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-family: Oswald;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.navbar nav a:hover {
+    color: var(--red);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    position: relative;
+    background:
+        linear-gradient(90deg, #050707 5%, #050707df 45%, #05070733),
+        url("img/poster.jpg") center / cover no-repeat;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #07090a, transparent 45%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: appear 1.2s ease;
+}
+
+.marvel-label {
+    color: var(--red);
+    font-weight: 800;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: Oswald;
+    font-size: clamp(65px, 12vw, 150px);
+    line-height: .85;
+    letter-spacing: -3px;
+}
+
+.hero h2 {
+    font-family: Oswald;
+    font-size: clamp(65px, 12vw, 145px);
+    color: var(--green);
+    line-height: 1;
+    text-shadow: 0 0 35px #70a17b55;
+}
+
+.hero-content p {
+    margin: 25px 0;
+    letter-spacing: 5px;
+    color: #ccc;
+    font-size: 12px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    padding: 17px 28px;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    transform: translateY(-4px);
+}
+
+.release {
+    margin-top: 30px;
+    color: var(--gold);
+    font-family: Oswald;
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+
+/* SECCIONES */
+
+.section {
+    padding: 110px 10%;
+}
+
+.section-tag {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 45px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.story-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: contrast(1.1);
+}
+
+.green {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.story-text h2 {
+    font-family: Oswald;
+    font-size: clamp(50px, 6vw, 80px);
+    line-height: .95;
+    margin: 20px 0;
+}
+
+.story-text h2 span {
+    color: var(--green);
+}
+
+.story-text p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+.quote {
+    border-left: 3px solid var(--green);
+    padding: 15px 20px;
+    color: var(--gold);
+    font-family: Oswald;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* DOCTOR DOOM */
+
+.doom-section {
+    min-height: 500px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #070909 5%, #070909cc 50%, #07090933),
+        url("img/doom.jpg") center 30% / cover;
+}
+
+.doom-content span {
+    color: var(--green);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.doom-content h2 {
+    font-family: Oswald;
+    font-size: clamp(75px, 11vw, 130px);
+    line-height: .85;
+    margin: 20px 0;
+}
+
+.doom-content h2 b {
+    color: var(--green);
+}
+
+.doom-content p {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+/* PERSONAJES */
+
+.characters {
+    background: #0d1010;
+}
+
+.section-title {
+    font-family: Oswald;
+    font-size: clamp(50px, 7vw, 85px);
+    line-height: .95;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--green);
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.character {
+    background: #171b1a;
+    border: 1px solid #ffffff12;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.character:hover {
+    transform: translateY(-9px);
+    border-color: var(--green);
+}
+
+.character img,
+.character-placeholder {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.character-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Oswald;
+    font-size: 23px;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(135deg, #23352d, #121414);
+    color: #c7d7c9;
+}
+
+.thor { background: linear-gradient(135deg,#343d50,#151a20); }
+.steve { background: linear-gradient(135deg,#253a5a,#101722); }
+.reed { background: linear-gradient(135deg,#563c42,#151112); }
+.sam { background: linear-gradient(135deg,#304b68,#111722); }
+.yelena { background: linear-gradient(135deg,#5d3d34,#161010); }
+
+.character div:last-child:not(.character-placeholder) {
+    padding: 20px;
+}
+
+.character span {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.character h3 {
+    font-family: Oswald;
+    margin: 10px 0;
+    font-size: 21px;
+}
+
+.character p {
+    color: #888;
+    font-size: 11px;
+}
+
+/* TRAILER */
+
+.trailer {
+    background: #080a09;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+    box-shadow: 0 20px 70px #000;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.trailer > p {
+    text-align: center;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+}
+
+/* CUENTA REGRESIVA */
+
+.countdown-section {
+    padding: 100px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #10231b, #080a09);
+}
+
+.countdown-section > span {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.countdown-section h2 {
+    font-family: Oswald;
+    font-size: clamp(35px, 7vw, 75px);
+    margin: 20px 0 40px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.countdown div {
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    padding: 20px;
+    min-width: 100px;
+}
+
+.countdown strong {
+    display: block;
+    font-family: Oswald;
+    font-size: 40px;
+    color: var(--green);
+}
+
+.countdown small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.countdown-section > p {
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-top: 35px;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 15px;
+    text-align: center;
+    background: #050606;
+    border-top: 1px solid #ffffff15;
+}
+
+footer h2 {
+    font-family: Oswald;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+footer h2 span {
+    color: var(--green);
+}
+
+footer p {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* ANIMACIÓN */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MÓVIL */
+
+@media(max-width: 768px) {
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #080909;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 60px 7%;
+        background-position: 60% center;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .story-image img {
+        height: 350px;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .character img,
+    .character-placeholder {
+        height: 180px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .countdown div {
+        min-width: 65px;
+        padding: 12px 5px;
+    }
+
+    .countdown strong {
+        font-size: 28px;
+    }
+
+    .countdown small {
+        font-size: 7px;
+    }
+}
+
+@media(max-width: 400px) {
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+}
